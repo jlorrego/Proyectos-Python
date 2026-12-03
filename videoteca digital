@@ -1,0 +1,37 @@
+#Nombre: José luis orrego muñoz
+#Grupo: 2204
+#Programa: Ingeniería de Sistemas
+#Centro: CID Dosquebradas
+
+# CONSTANTES
+UMBRAL_CALIFICACION = 7
+Año_LIMITE = 2010
+
+# MATRIZ con 7 películas
+videoteca = [
+    ["El viaje de Chihiro", 2001, 9, "Animación"],
+    ["Parasitos", 2019, 8, "Drama"],
+    ["Interestelar", 2014, 9, "Ciencia Ficción"],
+    ["El padrino", 1972, 10, "Drama"],
+    ["Coco", 2017, 8, "Animación"],
+    ["La La Land", 2016, 7, "Musical"],
+    ["Annabelle", 2014, 5, "Terror"]
+]
+
+# FUNCIÓN para contar películas
+def contarPeliculas(matriz, notaMinima, añoMinimo):
+    contador = 0
+    for pelicula in matriz:
+        titulo = pelicula[0]
+        año = pelicula[1]
+        calificacion = pelicula[2]
+        
+        if calificacion >= notaMinima and año >= añoMinimo:
+            print(titulo)
+            contador = contador + 1
+    return contador
+
+# PROCEDIMIENTO principal
+print("=== PELÍCULAS POPULARES Y RECIENTES ===")
+resultado = contarPeliculas(videoteca, UMBRAL_CALIFICACION, Año_LIMITE)
+print("\nTotal de películas que cumplen: ", resultado)
